@@ -1,0 +1,1 @@
+{"schema_version":1,"suite_id":"demo-navigation","suite_revision":"1","run_id":"synthetic-example","environment":{"target":"synthetic fixture only"},"results":[{"case_id":"TC-1","status":"NOT_RUN","actual":"Illustrative suite; no browser execution","evidence":[]},{"case_id":"TC-2","status":"NOT_RUN","actual":"Illustrative suite; no browser execution","evidence":[]}]}
