@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "mode": "lite",
+  "suite_id": "demo-card",
+  "revision": "1",
+  "sources": [
+    {"id": "SRC-1", "locator": "story.md#card", "status": "confirmed", "revision": "story-rev-1"},
+    {"id": "SRC-2", "locator": "design-cache/card.md", "status": "confirmed", "revision": "cache-rev-1"},
+    {"id": "SRC-3", "locator": "decisions.md#card", "status": "confirmed", "revision": "decisions-rev-1"}
+  ],
+  "specifications": [
+    {"id": "REQ-1", "source_id": "SRC-3", "locator": "decisions.md#legacy-title", "status": "confirmed", "expectation": "A card with a null title displays Untitled"},
+    {"id": "DES-1", "source_id": "SRC-2", "locator": "design-cache/card.md#desktop-grid", "status": "confirmed", "viewport": {"width": 1440, "height": 900}, "state": "populated", "expectation": "The grid has three columns at 1440 CSS px"},
+    {"id": "REQ-2", "source_id": "SRC-1", "locator": "story.md#unpublished", "status": "conflicting", "expectation": "Unpublished card behavior requires a decision"}
+  ],
+  "issues": [{"id": "ISS-1", "locator": "decisions.md#unpublished-conflict", "status": "open"}],
+  "coverage_gaps": [{"spec_id": "REQ-2", "status": "blocked", "reason": "ISS-1 has no approved decision"}],
+  "scope_limitations": [],
+  "cases": [
+    {"id": "TC-1", "title": "Show fallback for legacy null title", "spec_ids": ["REQ-1"], "origin": "explicit", "priority": "P0", "category": "content", "viewport": null, "state": "populated", "preconditions": ["Synthetic legacy card has title null"], "steps": ["Find the card by its accessible region name"], "expected": ["Untitled is visible"], "method": "browser", "evidence_required": ["DOM observation"], "acceptance": "required", "blocked_by": []},
+    {"id": "TC-2", "title": "Measure desktop grid", "spec_ids": ["DES-1"], "origin": "explicit", "priority": "P1", "category": "layout", "viewport": {"width": 1440, "height": 900}, "state": "populated", "preconditions": ["Synthetic cards fill the grid"], "steps": ["Measure the grid columns"], "expected": ["There are three columns"], "method": "dom", "evidence_required": ["Measured value"], "acceptance": "required", "blocked_by": []}
+  ]
+}

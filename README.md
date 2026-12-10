@@ -21,25 +21,33 @@ For Claude Code use `~/.claude/skills` instead; for Pi installations using `~/.p
 
 ## Usage
 
-Generation prompt:
+Full mode is the default for new large or shared components; it produces the complete source matrices and reports. Choose **lite** for small/medium components only when relevant sources are already cached and requirement conflicts and decisions are recorded. Lite retains the same schema v1, source independence, review and evidence rules while reducing artifact overhead.
+
+Full generation prompt:
 
 > Use generate-test-suite. Extract requirements from [User Story URL] and design specifications from [Figma node URLs]. Scope: Global Navigation, desktop and mobile, all documented states. Produce verification artifacts without changing product code. Flag source conflicts and ask the Advisor to review the coverage before freezing the suite.
 
+Lite generation prompt:
+
+> Use generate-test-suite in lite mode for [component]. Use [story], [existing design cache] and [recorded conflicts/decisions]; decisions override the story. Write the suite and open-issues README to [output directory], which may be outside the repository. Do not use implementation to derive expectations. Ask the Advisor to review; the orchestrator will freeze the revision as part of the implementation go.
+
 Independent verification prompt:
 
-> Use verify-test-suite. Read verification/test-suite.json and its source matrices. Verify the current implementation in the browser against this frozen suite, collect evidence, and produce the verification report. Do not modify product code or acceptance criteria. Report inaccessible sources and blocked checks.
+> Use verify-test-suite. Read [output directory]/test-suite.json and its referenced sources (and matrices in full mode). Verify the current implementation against this frozen suite and collect evidence. In lite mode, the Advisor writes runs/<run-id>/test-results.json next to its normal review, without separate bug or verification reports. Do not modify product code or acceptance criteria. Report inaccessible sources and blocked checks.
 
 ## Executor–Advisor flow
 
 Source collection → Generate suite → Advisor reviews coverage → Freeze revision → Implementation plan → Implementation → Executor verification → Independent Advisor verification → Fix/retest if authorized → Handoff.
 
-The same agent may use both skills, but this is not independent review. Prefer separate sessions for independent QA. The suite is the contract; repository behavior is not a substitute for the source.
+For lite, the orchestrator freezes the Advisor-reviewed suite as part of the implementation go. The executor may not edit it; questionable cases return to the author via the Advisor for a reviewed new revision. The same agent may use both skills, but this is not independent review. Prefer separate sessions for independent QA. The suite is the contract; repository behavior is not a substitute for the source.
 
 ## Validation
 
 ```sh
 python3 scripts/check.py
 python3 scripts/check.py examples/test-suite.json examples/test-results.json
+python3 scripts/check.py examples/lite-test-suite.json
+python3 -m unittest discover -s tests
 ```
 
 The validator checks structural and cross-reference invariants, not source accuracy or runtime behavior. Examples are synthetic. See [Agent Skills specification](https://agentskills.io/specification) for the packaging convention. No license is assigned; choose one before publishing.

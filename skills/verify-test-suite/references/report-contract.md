@@ -1,6 +1,8 @@
 # Results and reporting contract v1
 
-Use `verification/runs/<run-id>/` (never overwrite prior runs). Produce `test-results.json`, `bug-report.md`, `verification-report.md`, and `evidence/` with actual files as available. Keep paths relative to the run directory. Optional human-readable test results may accompany JSON.
+Use `<suite-directory>/runs/<run-id>/` (never overwrite prior runs); the suite directory is configurable and may be outside the repository. Keep evidence paths relative to the run directory. In **full** mode (including suites with no mode field), produce `test-results.json`, `bug-report.md`, `verification-report.md`, and `evidence/` with actual files as available. Optional human-readable test results may accompany JSON.
+
+In **lite** mode, the Advisor writes `test-results.json` in the run directory next to its normal review, with evidence files as available; do not create separate bug-report or verification-report files. Record the defect, coverage, blocker, source freshness and readiness details below in the normal review and/or results JSON, with links to evidence. The same status, evidence, completeness and verdict rules apply.
 
 ```json
 {
