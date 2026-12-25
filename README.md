@@ -1,10 +1,11 @@
 # Frontend Verification Skills
 
-Two portable Agent Skills for source-driven frontend QA. Generate a test suite before implementation, then verify independently against the frozen suite. Inspired by verification-first engineering, not an official pstack distribution.
+Three portable Agent Skills for source-driven frontend QA. Generate a test suite before implementation, review it independently, then verify independently against the frozen suite. Inspired by verification-first engineering, not an official pstack distribution.
 
 ## Skills
 
 - `skills/generate-test-suite`: extract requirements and Figma specifications, resolve or flag conflicts, create canonical cases and coverage.
+- `skills/review-test-suite`: independently check a suite or case plan for missing coverage, wrong expectations, brittle or redundant cases before approval.
 - `skills/verify-test-suite`: run the suite, collect evidence, report defects and readiness without modifying product code.
 
 ## Install
@@ -14,6 +15,7 @@ Copy or symlink **each skill directory** (including references) into your agent'
 ```sh
 mkdir -p ~/.agents/skills
 ln -s "$PWD/skills/generate-test-suite" ~/.agents/skills/generate-test-suite
+ln -s "$PWD/skills/review-test-suite" ~/.agents/skills/review-test-suite
 ln -s "$PWD/skills/verify-test-suite" ~/.agents/skills/verify-test-suite
 ```
 
@@ -30,6 +32,10 @@ Full generation prompt:
 Lite generation prompt:
 
 > Use generate-test-suite in lite mode for [component]. Use [story], [existing design cache] and [recorded conflicts/decisions]; decisions override the story. Write the suite and open-issues README to [output directory], which may be outside the repository. Do not use implementation to derive expectations. Ask the Advisor to review; the orchestrator will freeze the revision as part of the implementation go.
+
+Independent suite review prompt:
+
+> Use review-test-suite. Review [output directory]/test-suite.json against [story] and [decision log]. Read the sources before the suite. Report findings and a verdict; do not edit the suite or record approval.
 
 Independent verification prompt:
 
