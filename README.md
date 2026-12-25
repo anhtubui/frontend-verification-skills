@@ -21,7 +21,7 @@ For Claude Code use `~/.claude/skills` instead; for Pi installations using `~/.p
 
 ## Usage
 
-Full mode is the default for new large or shared components; it produces the complete source matrices and reports. Choose **lite** for small/medium components only when relevant sources are already cached and requirement conflicts and decisions are recorded. Lite retains the same schema v1, source independence, review and evidence rules while reducing artifact overhead.
+Unless you name a mode, the skill selects one by level and risk. **Full** covers level L/XL work, new large or shared components, high risk at any size (money, permissions, data loss) and unclear cases; it produces the complete source matrices and reports. **Lite** covers level S/M work with low risk, and only when relevant sources are already cached and requirement conflicts and decisions are recorded. Lite retains the same schema v1, source independence, review and evidence rules while reducing artifact overhead.
 
 Full generation prompt:
 
@@ -40,6 +40,8 @@ Independent verification prompt:
 Source collection → Generate suite → Advisor reviews coverage → Freeze revision → Implementation plan → Implementation → Executor verification → Independent Advisor verification → Fix/retest if authorized → Handoff.
 
 For lite, the orchestrator freezes the Advisor-reviewed suite as part of the implementation go. The executor may not edit it; questionable cases return to the author via the Advisor for a reviewed new revision. The same agent may use both skills, but this is not independent review. Prefer separate sessions for independent QA. The suite is the contract; repository behavior is not a substitute for the source.
+
+Approval is recorded in the suite's `approval` field and is valid only for the revision it names. The author never approves its own suite. Verifying a suite without recorded approval is provisional, with a verdict no better than INCOMPLETE unless the user or project instructions authorize using it.
 
 ## Validation
 

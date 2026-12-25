@@ -13,6 +13,7 @@ Canonical JSON example (all cases follow this shape):
   "schema_version": 1,
   "suite_id": "frontend-navigation",
   "revision": "1",
+  "approval": {"status":"pending","approved_by":null,"revision":null},
   "sources": [{"id":"SRC-1","locator":"user story section 1","status":"confirmed"}],
   "specifications": [{"id":"REQ-1","source_id":"SRC-1","locator":"AC-1","status":"confirmed","expectation":"Menu opens on activation"}],
   "cases": [{"id":"TC-1","title":"Open menu","spec_ids":["REQ-1"],"origin":"explicit","priority":"P0","category":"interaction","viewport":{"width":390,"height":844},"state":"closed","preconditions":["Menu closed"],"steps":["Activate menu trigger"],"expected":["Menu is visible"],"method":"browser","evidence_required":["DOM observation","screenshot"],"acceptance":"required","blocked_by":[]}]
@@ -22,6 +23,16 @@ Canonical JSON example (all cases follow this shape):
 Use `viewport: null` for non-viewport-specific cases; document any fixture/browser details in preconditions. Allowed origin: explicit, derived, inferred. Priority: P0/P1/P2. Acceptance: required/advisory. Methods are descriptive strings. `blocked_by` contains issue IDs. Source/spec status: confirmed, ambiguous, inaccessible, conflicting. In full mode include unresolved issues in `source-conflicts.md`; lite records them as described below. Never omit unknown specifications from coverage denominator when their existence is known; disclose unknown total scope separately.
 
 Coverage matrix (full): each spec ID, mapped case IDs, planned coverage status (mapped, partial, unmapped, blocked, excluded), rationale. Distinguish planned coverage from executed coverage. Record source exclusions and who authorized them. Stable IDs should survive revisions when meaning is unchanged.
+
+## Approval (both modes)
+
+`approval` records whether this suite may be used for verification:
+
+- `status`: `pending` or `approved`. Author every new suite and every new revision as `pending`.
+- `approved_by`: the person or role that approved it (for example the user, or the orchestrator after Advisor review); `null` while pending. Never the suite's author, and never a name that did not actually approve.
+- `revision`: the approved suite revision; `null` while pending. Approval is valid only when it equals the suite's `revision`.
+
+Recording approval does not change the revision. Any other change to an approved suite requires a new revision with `approval` reset to `pending`. Suites written before this field existed have no `approval`; treat their approval as unrecorded, not as granted. The checker does not validate this field.
 
 ## Lite mode
 
