@@ -50,6 +50,7 @@ For a case plan, apply steps 1, 3 and 5 plus whatever of step 4 its detail allow
 | CONTRACT | Breaks the suite contract | Blocking if it prevents tracing or execution |
 | REDUNDANT | Same failure reason as another case | Not blocking |
 | COSTLY | Higher test level or more cost than the risk warrants | Not blocking |
+| NO_UAT_PAGE | A case meant to be checked on UAT names no page URL. Suggest one if known | Not blocking, never escalate |
 
 Change a default when the actual impact differs, and say why. Do not report style preferences, and do not ask for extra cases without naming the defect they would catch: reviewers who pad suites cause the overfitting this review exists to prevent. Finding nothing is a valid result.
 
