@@ -1,0 +1,22 @@
+# Source handoff
+Default directory: source-context/ (or requested path). State each fact in one file and reference it elsewhere.
+
+Required:
+- `REPORT-BY-TASK.md`: the main handoff, usable alone. Per task: requirement (verbatim), ticket evidence, what the code does today with `path:line` inline, design values with node ID, gaps with issue IDs. Do not make the reader resolve an ID to find a code location.
+- `source-discrepancies.md`: open questions for the requirement owner.
+- `user-story/excerpts.md`: verbatim story sections, acceptance criteria and business rules in scope.
+- `INDEX.md`: scope, source inventory, failed retrievals, limits, file list, next action. It replaces separate inventory and collection reports.
+
+Only when there is content:
+- `raw/`: task and comment payloads.
+- `clickup-images/`: ticket images and recordings.
+- `figma/`: `design-specifications.md` (values, states and breakpoints together), raw node payloads, `screenshots/`.
+- `repository/`: delegate results copied as they are, and live or CMS measurements.
+
+Do not create empty or placeholder files. Record an unavailable category once, in `INDEX.md`, with its status and reason.
+
+Inventory fields: SRC ID, type, URL/path, revision/time, scope, method, access status, limitations. Atomic facts: stable REQ/DES/OBS ID, SRC ID, exact locator, normalized fact, applicability, status (confirmed/ambiguous/inaccessible/conflicting), issue IDs. Design additionally node ID, frame width, state, token/value/units, constraints and backend-controlled fields. Discrepancy: ISS ID, affected facts, competing references, question, impact, owner; no unilateral resolution. Keep evidence links relative where possible.
+
+Times come from `date`, file modification times or tool output. Never estimate them; leave the field out if unknown. State how many images and recordings were viewed out of the total.
+
+Downstream generate-test-suite maps collected source facts to its own verification matrices and canonical suite contract; it must preserve stable source/spec IDs and re-fetch stale or missing evidence as needed. Repository observations are context, not official requirements.

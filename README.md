@@ -1,19 +1,21 @@
 # Frontend Verification Skills
 
-Three portable Agent Skills for source-driven frontend QA. Generate a test suite before implementation, review it independently, then verify independently against the frozen suite. Inspired by verification-first engineering, not an official pstack distribution.
+Four portable Agent Skills for source-driven frontend QA. Collect the sources, generate a test suite before implementation, review it independently, then verify independently against the frozen suite. Inspired by verification-first engineering, not an official pstack distribution.
 
 ## Skills
 
+- `skills/collect-source-context`: collect user stories, tickets, Figma data and repository facts into one source handoff, without designing tests. It also has scripts that download ClickUp attachments.
 - `skills/generate-test-suite`: extract requirements and Figma specifications, resolve or flag conflicts, create canonical cases and coverage.
 - `skills/review-test-suite`: independently check a suite or case plan for missing coverage, wrong expectations, brittle or redundant cases before approval.
 - `skills/verify-test-suite`: run the suite, collect evidence, report defects and readiness without modifying product code.
 
 ## Install
 
-Copy or symlink **each skill directory** (including references) into your agent's configured skills directory. For clients supporting the shared `.agents/skills` convention, from this repository:
+Copy or symlink **each skill directory** (including references and scripts) into your agent's configured skills directory. For clients supporting the shared `.agents/skills` convention, from this repository:
 
 ```sh
 mkdir -p ~/.agents/skills
+ln -s "$PWD/skills/collect-source-context" ~/.agents/skills/collect-source-context
 ln -s "$PWD/skills/generate-test-suite" ~/.agents/skills/generate-test-suite
 ln -s "$PWD/skills/review-test-suite" ~/.agents/skills/review-test-suite
 ln -s "$PWD/skills/verify-test-suite" ~/.agents/skills/verify-test-suite
