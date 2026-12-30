@@ -13,20 +13,20 @@ Keep `REPORT-BY-TASK.md` short. Every later agent reads it whole. Aim for about 
 - Code today: 3 to 5 points with `path:line`, covering the responsible code, the documented or tested rule it touches and the covering tests. Point to the `repository/` file for the rest.
 - Design: only the values this ticket needs, with node ID. Point to `figma/design-specifications.md` for the rest.
 - Gaps: issue IDs with a few words each. The full question stays in `source-discrepancies.md`.
-- Leave out status, assignee, dates and other metadata unless they affect the work. Do not open with provenance or limits; those belong in `INDEX.md`.
+- Leave out status, assignee, dates and other metadata unless they affect the work. Do not open with provenance or limits; those belong in `INDEX.md`. After the title, go straight to the first task.
 
 Shorten by pointing to a file, never by dropping a conflict, a gap or a `path:line` the reader needs.
 
 Only when there is content:
-- `raw/`: task and comment payloads.
+- `raw/`: task and comment payloads, and `access-log.tsv` (always present: SRC ID, tab, `date '+%F %T %z'`, tab, what was read).
 - `clickup-images/`: ticket images and recordings.
 - `figma/`: `design-specifications.md` (values, states and breakpoints together), raw node payloads, `screenshots/`.
 - `repository/`: delegate results copied as they are, and live or CMS measurements.
 
-Do not create empty or placeholder files. Record an unavailable category once, in `INDEX.md`, with its status and reason.
+Do not create empty or placeholder files. Delete an empty error log. Record an unavailable category once, in `INDEX.md`, with its status and reason.
 
-Inventory fields: SRC ID, type, URL/path, revision/time, scope, method, access status, limitations. Atomic facts: stable REQ/DES/OBS ID, SRC ID, exact locator, normalized fact, applicability, status (confirmed/ambiguous/inaccessible/conflicting), issue IDs. Design additionally node ID, frame width, state, token/value/units, constraints and backend-controlled fields. Discrepancy: ISS ID, affected facts, competing references, question, impact, owner; no unilateral resolution. Keep evidence links relative where possible.
+Inventory fields: SRC ID, type, URL/path, revision/time, scope, method, access status, limitations. Atomic facts: stable REQ/DES/OBS ID, SRC ID, exact locator, normalized fact, applicability, status (confirmed/ambiguous/inaccessible/conflicting), issue IDs. Design additionally node ID, frame width, state, token/value/units, constraints and backend-controlled fields. Discrepancy: ISS ID, affected facts, competing references, `Rule:` (the `path:line` of the README or test rule it contradicts, or `none found (searched <files>)`), question, impact, owner; no unilateral resolution. Keep evidence links relative where possible.
 
-Times come from `date`, file modification times or tool output. Never estimate them; leave the field out if unknown. State how many images and recordings were viewed out of the total.
+Times come from `date`, file modification times or tool output. Never estimate them. Each inventory row shows the time its source has in `raw/access-log.tsv`; for a cached source, add the cache date. State how many images and recordings were viewed out of the total.
 
 Downstream generate-test-suite maps collected source facts to its own verification matrices and canonical suite contract; it must preserve stable source/spec IDs and re-fetch stale or missing evidence as needed. Repository observations are context, not official requirements.

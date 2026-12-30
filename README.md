@@ -4,7 +4,7 @@ Four portable Agent Skills for source-driven frontend QA. Collect the sources, g
 
 ## Skills
 
-- `skills/collect-source-context`: collect user stories, tickets, Figma data and repository facts into one source handoff, without designing tests. It also has scripts that download ClickUp attachments.
+- `skills/collect-source-context`: collect user stories, tickets, Figma data and repository facts into one source handoff, without designing tests. It also has scripts that download ClickUp attachments. Another script checks a finished batch before the handoff.
 - `skills/generate-test-suite`: extract requirements and Figma specifications, resolve or flag conflicts, create canonical cases and coverage.
 - `skills/review-test-suite`: independently check a suite or case plan for missing coverage, wrong expectations, brittle or redundant cases before approval.
 - `skills/verify-test-suite`: run the suite, collect evidence, report defects and readiness without modifying product code.
