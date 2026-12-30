@@ -7,6 +7,16 @@ Required:
 - `user-story/excerpts.md`: verbatim story sections, acceptance criteria and business rules in scope.
 - `INDEX.md`: scope, source inventory, failed retrievals, limits, file list, next action. It replaces separate inventory and collection reports.
 
+Keep `REPORT-BY-TASK.md` short. Every later agent reads it whole. Aim for about 2.5 KB per task; go over only when the ticket holds several separate defects.
+- Requirement: the ticket's own words, without attachment URLs or repeated page links. Point to `raw/<id>.json` for the full text.
+- Ticket evidence: one line per image or recording, with only what bears on the requirement.
+- Code today: 3 to 5 points with `path:line`, covering the responsible code, the documented or tested rule it touches and the covering tests. Point to the `repository/` file for the rest.
+- Design: only the values this ticket needs, with node ID. Point to `figma/design-specifications.md` for the rest.
+- Gaps: issue IDs with a few words each. The full question stays in `source-discrepancies.md`.
+- Leave out status, assignee, dates and other metadata unless they affect the work. Do not open with provenance or limits; those belong in `INDEX.md`.
+
+Shorten by pointing to a file, never by dropping a conflict, a gap or a `path:line` the reader needs.
+
 Only when there is content:
 - `raw/`: task and comment payloads.
 - `clickup-images/`: ticket images and recordings.
